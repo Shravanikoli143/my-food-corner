@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Non-Veg Food Menu</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1400&q=80') no-repeat center/cover;
+        backdrop-filter: blur(3px);
+    }
+
+    header {
+        background: rgba(0,0,0,0.7);
+        padding: 20px;
+        text-align: center;
+        color: #fff;
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+
+    nav {
+        background: rgba(255,255,255,0.9);
+        padding: 12px;
+        text-align: center;
+    }
+
+    nav a {
+        text-decoration: none;
+        margin: 0 20px;
+        font-size: 18px;
+        color: #d32f2f;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
+        color: #000;
+        transform: scale(1.1);
+    }
+
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 30px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.85);
+        width: 260px;
+        margin: 20px;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        transition: 0.3s ease-in-out;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+    }
+
+    .card img {
+        width: 100%;
+        height: 170px;
+        border-radius: 12px;
+        object-fit: cover;
+    }
+
+.order-btn{
+    padding: 10px 22px;
+    background: #ff5722;
+    color: white;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.order-btn:hover{
+    background: #d84315;
+}
+
+.modal{
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modal-content{
+    background: #fff;
+    color: #000;
+    padding: 30px;
+    width: 300px;
+    border-radius: 15px;
+    text-align: center;
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop{
+    from{ transform: scale(0.6); opacity: 0; }
+    to{ transform: scale(1); opacity: 1; }
+}
+
+.modal-content h3{
+    color: green;
+}
+
+.close-btn{
+    margin-top: 15px;
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: none;
+    background: green;
+    color: white;
+    cursor: pointer;
+}
+
+    .btn:hover {
+        background-color: #b71c1c;
+        transform: scale(1.1);
+    }
+
+.back-home-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0;
+}
+
+.back-home-btn {
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+    box-shadow: 0 8px 20px rgba(255, 75, 75, 0.5);
+    transition: all 0.3s ease;
+}
+
+.back-home-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 25px rgba(255, 75, 75, 0.8);
+}
+
+   footer {
+        background: #000;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        margin-top: 40px;
+        font-size: 16px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    NON-VEG FOOD MENU
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="#">Chicken</a>
+    <a href="#">Seafood</a>
+    <a href="#">Mutton</a>
+    <a href="#">Contact</a>
+</nav>
+
+<div class="container">
+
+    <div class="card">
+        <img src="C:\Users\DELL\Downloads\Chicken biryani.jpeg">
+        <h3>Chicken Biryani</h3>
+        <p>Price: ₹ 180</p>
+		<p>Aromatic rice layered with rich spices.</p>
+        <button class="order-btn" onclick="orderFood('Chicken biryani', 180)">Order Now</button>
+    </div>
+
+    <div class="card">
+        <img src="C:\Users\DELL\Downloads\grilled chicken.jpeg">
+        <h3>Grilled Chicken</h3>
+        <p>Price: ₹ 250</p>
+	    <p>Smoky, juicy, and perfectly grilled.</p>
+        <button class="order-btn" onclick="orderFood('Grilled Chicken', 250)">Order Now</button>
+    </div>
+
+    <div class="card">
+        <img src="C:\Users\DELL\Downloads\Chicken tandoori.jpeg">
+        <h3>Chicken Tandoori</h3>
+        <p>Price: ₹ 220</p>
+		<p>Bold tandoori flavors, char-grilled</p>
+        <button class="order-btn" onclick="orderFood('Chicken Tandoori', 220)">Order Now</button>
+    </div>
+
+    <div class="card">
+        <img src="C:\Users\DELL\Downloads\fish fry.jpeg">
+        <h3>Fish Fry</h3>
+        <p>Price: ₹ 200</p>
+		<p>Crispy outside, juicy inside.</p>
+        <button class="order-btn" onclick="orderFood('Fish Fry', 200)">Order Now</button>
+    </div>
+	
+    <div class="card">
+        <img src="C:\Users\DELL\Downloads\prawns masala.jpeg">
+        <h3>Prawns Masala</h3>
+        <p>Price: ₹ 260</p>
+		<p>Spicy prawns in rich masala.</p>
+        <button class="order-btn" onclick="orderFood('Prawns Masala', 260)">Order Now</button>
+    </div>
+
+    <div class="card">
+        <img src="C:\Users\DELL\Downloads\mutton curry.jpeg">
+        <h3>Mutton Curry</h3>
+        <p>Price: ₹ 300</p>
+		<p>Slow-cooked mutton in thick gravy.</p>
+		<button class="order-btn" onclick="orderFood('Mutton Curry', 300)">Order Now</button>
+    </div>
+
+</div>
+
+<div class="back-home-section">
+    <a href="f2.html" class="back-home-btn">← Back to Home</a>
+</div>
+
+<footer>
+    © 2025 Non-Veg Food Corner | All Rights Reserved
+</footer>
+
+<div class="modal" id="orderModal">
+    <div class="modal-content">
+        <h3>✅ Order Placed!</h3>
+        <p id="orderText"></p>
+        <button class="close-btn" onclick="closeModal()">OK</button>
+    </div>
+</div>
+
+<script>
+function orderFood(item, price){
+    document.getElementById("orderText").innerHTML =
+        item + "<br>Price: ₹" + price;
+    document.getElementById("orderModal").style.display = "flex";
+}
+
+function closeModal(){
+    document.getElementById("orderModal").style.display = "none";
+}
+</script>
+</body>
+</html>

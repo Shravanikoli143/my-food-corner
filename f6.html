@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Feedback - Dark Theme</title>
+
+    <style>
+
+        /* DARK GRADIENT BACKGROUND */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom right, #050505, #1a1a1a, #111);
+            color: white;
+        }
+
+        /* FEEDBACK CARD */
+        .feedback-section {
+            width: 90%;
+            max-width: 700px;
+            margin: 60px auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 4px 25px rgba(0,0,0,0.6);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-section h2 {
+            text-align: center;
+            font-size: 30px;
+            color: #ffcc66;
+            margin-bottom: 10px;
+        }
+
+        .feedback-section p {
+            text-align: center;
+            font-size: 17px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        /* FORM */
+        .feedback-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .feedback-form label {
+            font-size: 18px;
+            color: #ffcc66;
+        }
+
+        .feedback-form input,
+        .feedback-form select,
+        .feedback-form textarea {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            background: rgba(255,255,255,0.12);
+            color: white;
+        }
+
+        .feedback-form input::placeholder,
+        .feedback-form textarea::placeholder {
+            color: #bbb;
+        }
+
+        /* SUBMIT BUTTON */
+        .submit-btn {
+            background: #ff6600;
+            color: #fff;
+            padding: 14px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #ff3300;
+            transform: scale(1.05);
+        }
+
+        /* HOME BUTTON */
+        .home-btn {
+            display: block;
+            width: fit-content;
+            margin: 25px auto 0;
+            padding: 10px 20px;
+            background: #222;
+            color: #ffcc66;
+            text-decoration: none;
+            font-size: 18px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            background: #333;
+            transform: scale(1.05);
+        }
+
+        /* THANK YOU POPUP */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-box {
+            background: #222;
+            padding: 30px;
+            width: 350px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(255,165,0,0.5);
+            animation: scaleIn 0.5s ease-in-out;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .popup-box h3 {
+            color: #ffcc66;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .popup-box p {
+            color: #ddd;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            padding: 10px 20px;
+            background: #ff6600;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            background: #ff3300;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- FEEDBACK SECTION -->
+    <section class="feedback-section">
+
+        <h2>🍕 Customer Foodie Feedback</h2>
+        <p>We value your taste and feedback!</p>
+
+        <form class="feedback-form" onsubmit="showPopup(event)">
+
+            <label>Your Name:</label>
+            <input type="text" placeholder="Enter your name" required>
+
+            <label>Your Email:</label>
+            <input type="email" placeholder="Enter your email" required>
+
+            <label>Food / Drink Item You Ordered:</label>
+            <input type="text" placeholder="e.g. 🍕 Pizza, 🍔 Burger, 🥤 Mojito">
+
+            <label>Rate Your Experience:</label>
+            <select required>
+                <option value="">Choose Rating</option>
+                <option>⭐</option>
+                <option>⭐⭐</option>
+                <option>⭐⭐⭐</option>
+                <option>⭐⭐⭐⭐</option>
+                <option>⭐⭐⭐⭐⭐</option>
+            </select>
+
+            <label>Your Feedback:</label>
+            <textarea rows="4" placeholder="Write your review..."></textarea>
+
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+
+        <a href="f2.html" class="home-btn">⬅ Back to Home</a>
+    </section>
+
+    <!-- THANK YOU POPUP -->
+    <div class="popup" id="thankPopup">
+        <div class="popup-box">
+            <h3>🎉 Thank You!</h3>
+            <p>Your feedback has been submitted successfully.</p>
+            <button class="close-btn" onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+    <!-- JS FOR POPUP -->
+    <script>
+        function showPopup(event) {
+            event.preventDefault();  
+            document.getElementById("thankPopup").style.display = "flex";
+        }
+
+        function closePopup() {
+            document.getElementById("thankPopup").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>

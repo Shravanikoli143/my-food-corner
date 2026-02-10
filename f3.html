@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Veg Food Items</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(to bottom, rgba(0, 150, 50, 0.6), rgba(0, 50, 0, 0.7)),
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00ff73;
+            letter-spacing: 1px;
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+            font-size: 35px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            color: #fff;
+        }
+
+        .food-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .food-card {
+            width: 280px;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 15px;
+            color: black;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .food-card:hover {
+            transform: scale(1.05);
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .food-card h3 {
+            margin-top: 12px;
+            color: #0a8f23;
+        }
+		
+.order-btn{
+    padding: 10px 22px;
+    background: #084403;
+    color: white;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.order-btn:hover{
+    background: ;
+}
+
+.modal{
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modal-content{
+    background: #fff;
+    color: #000;
+    padding: 30px;
+    width: 300px;
+    border-radius: 15px;
+    text-align: center;
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop{
+    from{ transform: scale(0.6); opacity: 0; }
+    to{ transform: scale(1); opacity: 1; }
+}
+
+.modal-content h3{
+    color: green;
+}
+
+.close-btn{
+    margin-top: 15px;
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: none;
+    background: green;
+    color: white;
+    cursor: pointer;
+}
+
+	.back-home-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0;
+}
+
+.back-home-btn {
+    color: #00ff99;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 12px 28px;
+    border: 2px solid #00ff99;
+    border-radius: 30px;
+    background: rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+.back-home-btn:hover {
+    background: #00ff99;
+    color: #003300;
+    transform: scale(1.1);
+}
+
+        footer {
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 20px;
+            text-align: center;
+            font-size: 16px;
+            color: #ccc;
+        }
+
+</style>
+
+</head>
+<body>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Veg Menu</a>
+    <a href="#">Order</a>
+    <a href="#">Contact</a>
+</nav>
+
+<header>Delicious Veg Food Items</header>
+
+<div class="container">
+
+    <h2>Our Special Veg Dishes</h2>
+
+    <div class="food-grid">
+
+        <div class="food-card">
+            <img src="C:\Users\DELL\Downloads\veg thali.jpeg" alt="Veg Thali">
+            <h3>Veg Thali</h3>
+            <p>Price: ₹129</p>
+            <p>A complete healthy Indian meal served with chapati, rice, and curries.</p>
+			<button class="order-btn" onclick="orderFood('Veg Thali', 129)">Order Now</button>
+        </div>
+
+        <div class="food-card">
+            <img src="C:\Users\DELL\Downloads\paneer curry.jpeg" alt="Paneer Curry">
+            <h3>Paneer Curry</h3>
+            <p>Price: ₹199</p>
+            <p>Soft paneer cubes cooked in a rich, creamy tomato gravy.</p>
+		    <button class="order-btn" onclick="orderFood('Paneer Curry', 199)">Order Now</button>
+        </div>
+
+        <div class="food-card">
+            <img src="C:\Users\DELL\Downloads\masala dosa.jpeg" alt="Dosa">
+            <h3>Masala Dosa</h3>
+            <p>Price: ₹60</p>																							
+            <p>Crispy dosa stuffed with flavorful potato masala.</p>
+            <button class="order-btn" onclick="orderFood('Masala Dosa', 60)">Order Now</button>
+        </div>
+
+        <div class="food-card">
+            <img src="C:\Users\DELL\Downloads\pizza.jpg" alt="Pizza">
+            <h3>Veg Pizza</h3>
+            <p>Price: ₹199</p>
+            <p>Loaded with fresh veggies, olives, and extra cheese.</p>
+            <button class="order-btn" onclick="orderFood('Veg Pizza', 199)">Order Now</button>
+        </div>
+
+        <div class="food-card">
+            <img src="C:\Users\DELL\Downloads\paneer1.jpeg" alt="Paneer Chilli">
+            <h3>Paneer Chilli</h3>
+            <p>Price: ₹200</p>
+            <p>Crispy golden paneer tossed in a spicy, flavorful sauce.</p>
+            <button class="order-btn" onclick="orderFood('Paneer Chilli', 200)">Order Now</button>
+        </div>
+
+        <div class="food-card">
+            <img src="C:\Users\DELL\Downloads\dessert.jpeg" alt="Dessert">
+            <h3>Chocolate Dessert</h3>
+            <p>Price: ₹150</p>
+            <p>Rich chocolate treat to complete your meal.</p>
+            <button class="order-btn" onclick="orderFood('Chocolate Dessert', 150)">Order Now</button>
+        </div>
+	
+</div>
+
+<div class="back-home-section">
+    <a href="f2.html" class="back-home-btn">← Back to Home</a>
+</div>
+
+<footer>
+    © 2025 Veg Food Corner | All Rights Reserved  
+</footer>
+
+<div class="modal" id="orderModal">
+    <div class="modal-content">
+        <h3>✅ Order Placed!</h3>
+        <p id="orderText"></p>
+        <button class="close-btn" onclick="closeModal()">OK</button>
+    </div>
+</div>
+
+<script>
+function orderFood(item, price){
+    document.getElementById("orderText").innerHTML =
+        item + "<br>Price: ₹" + price;
+    document.getElementById("orderModal").style.display = "flex";
+}
+
+function closeModal(){
+    document.getElementById("orderModal").style.display = "none";
+}
+</script>
+</body>
+</html>
